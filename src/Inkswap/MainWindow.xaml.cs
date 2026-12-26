@@ -26,7 +26,7 @@ public partial class MainWindow : Window
         _smoke = smoke;
         _smokeScript = smokeScript;
         InitializeComponent();
-        Title = AppInfo.Name;
+        Title = $"{AppInfo.Name} {AppInfo.Version}";
         Background = Brush(AppInfo.Background);
         Status.Foreground = Brush(AppInfo.Text);
         ApplyPlacement();
@@ -276,9 +276,9 @@ public partial class MainWindow : Window
         var saved = File.Exists(download) && File.ReadAllText(download) == "smoke";
         string[] blocked;
         lock (_blocked) blocked = _blocked.ToArray();
-        var pass = navOk && probeOk && saved && blocked.Length == 0;
+        var pass = navOk && probeOk && saved && blocked.Length == 0 && Title == $"{AppInfo.Name} {AppInfo.Version}";
         File.WriteAllText(Path.Combine(PortablePaths.DataDir, "smoke.txt"),
-            $"{(pass ? "PASS" : "FAIL")}\nnavigation ok: {navOk}\nembedded assets: {WebAssets.Count}\ndata dir: {PortablePaths.DataDir}\n" +
+            $"{(pass ? "PASS" : "FAIL")}\nwindow title: {Title}\nnavigation ok: {navOk}\nembedded assets: {WebAssets.Count}\ndata dir: {PortablePaths.DataDir}\n" +
             $"probe ok: {probeOk}\nprobe: {probe}\nfile save ok: {saved}\nblocked requests: {blocked.Length}\n" + string.Join("\n", blocked));
         Close();
     }

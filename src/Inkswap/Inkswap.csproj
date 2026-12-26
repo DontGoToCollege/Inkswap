@@ -5,13 +5,14 @@
     <TargetFramework>net10.0-windows</TargetFramework>
     <UseWPF>true</UseWPF>
     <Nullable>enable</Nullable>
+    <TreatWarningsAsErrors>true</TreatWarningsAsErrors>
     <ImplicitUsings>enable</ImplicitUsings>
     <AssemblyName>Inkswap</AssemblyName>
     <RootNamespace>Inkswap</RootNamespace>
     <ApplicationIcon>app.ico</ApplicationIcon>
     <ApplicationManifest>app.manifest</ApplicationManifest>
     <!-- Keep in step with VERSION in web\index.html; publish.ps1 checks. -->
-    <Version>1.5.0</Version>
+    <Version>1.5.1</Version>
     <Product>Inkswap</Product>
     <Description>Offline manga translator: reads, translates and re-letters comic text</Description>
     <Copyright>Copyright (c) 2026 DontGoToCollege</Copyright>

@@ -4,6 +4,7 @@ namespace Inkswap;
 static class AppInfo
 {
     public const string Name = "Inkswap";
+    public static string Version => typeof(AppInfo).Assembly.GetName().Version!.ToString(3);
     /// <summary>Data folder beside the exe (also holds the downloaded AI model).</summary>
     public const string DataFolder = "Inkswap-Data";
     /// <summary>Folder under %LOCALAPPDATA%, used only when the exe's own folder is read-only.</summary>
